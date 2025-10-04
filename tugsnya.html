@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel Nilai Siswa</title>
+    <style>
+        /* CSS untuk mempercantik tampilan tabel */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .text-left {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>TABEL NILAI SISWA</h2>
+
+    <div id="tabel-container"></div>
+
+    <script>
+        // Data yang diketahui
+        const nama = ["Asep", "Iwan", "Cepi", "Agus", "Dadang"];
+        const tugas = [80, 75, 70, 65, 60];
+        const uts = [95, 75, 80, 40, 70];
+        const uas = [85, 90, 90, 55, 60];
+
+        // Array untuk menyimpan Nilai Akhir (NA)
+        let na = [];
+
+        // Rumus Nilai Akhir (NA)
+        // NA = (40% * Tugas) + (30% * UTS) + (30% * UAS)
+        const bobotTugas = 0.40;
+        const bobotUts = 0.30;
+        const bobotUas = 0.30;
+
+        // 1. Menghitung Nilai Akhir (NA)
+        for (let i = 0; i < nama.length; i++) {
+            const nilaiAkhir = 
+                (tugas[i] * bobotTugas) + 
+                (uts[i] * bobotUts) + 
+                (uas[i] * bobotUas);
+            
+            // Menggunakan toFixed(1) untuk membulatkan ke satu desimal, 
+            // lalu parseFloat untuk menjadikannya angka kembali (jika perlu operasi matematis lebih lanjut), 
+            // atau membiarkannya sebagai string jika hanya untuk tampilan (seperti pada tabel gambar)
+            na.push(nilaiAkhir.toFixed(1)); 
+        }
+
+        // 2. Membuat dan Menampilkan Tabel HTML
+
+        // Mulai membuat string HTML untuk tabel
+        let htmlTable = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th class="text-left">NAMA SISWA</th>
+                        <th>TUGAS</th>
+                        <th>UTS</th>
+                        <th>UAS</th>
+                        <th>NA</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        // Iterasi melalui data untuk membuat baris (tr) tabel
+        for (let i = 0; i < nama.length; i++) {
+            // Nomor urut dimulai dari 1
+            const noUrut = i + 1;
+
+            htmlTable += `
+                <tr>
+                    <td>${noUrut}</td>
+                    <td class="text-left">${nama[i]}</td>
+                    <td>${tugas[i]}</td>
+                    <td>${uts[i]}</td>
+                    <td>${uas[i]}</td>
+                    <td>${na[i]}</td>
+                </tr>
+            `;
+        }
+
+        // Menutup tag tabel
+        htmlTable += `
+                </tbody>
+            </table>
+        `;
+
+        // Memasukkan string HTML tabel ke dalam div di dokumen
+        document.getElementById('tabel-container').innerHTML = htmlTable;
+
+        // Opsional: Log hasil perhitungan ke konsol
+        console.log("Nilai Akhir (NA) yang dihitung:", na);
+    </script>
+
+</body>
+</html>
